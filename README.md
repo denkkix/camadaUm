@@ -144,3 +144,18 @@ aprovado e recusado, CEP inválido e webhook reenviado. A URL de produção do M
 ## Publicação
 
 `vercel.json` (Vercel) e `public/_redirects` (Netlify) já direcionam rotas como `/admin` ao `index.html`.
+
+## Publicar no GitHub Pages
+
+O Pages precisa receber o site **já compilado** (`dist/`), não o código-fonte. Se publicar a pasta do projeto direto, o
+navegador tenta carregar `/src/main.jsx` e acusa "tipo MIME não permitido (text/jsx)".
+
+1. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Envie o projeto (com `.github/workflows/deploy.yml`) para a branch `main`. Cada push compila e publica.
+3. Repositório `denkkix.github.io` serve na raiz (nada a configurar). Repositório de projeto
+   (`denkkix.github.io/nome/`): crie a variável `BASE_PATH` = `/nome/` em **Settings → Secrets and variables → Actions → Variables**.
+4. Modo Supabase: cadastre `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` e `VITE_MP_PUBLIC_KEY` nas mesmas **Variables** (são públicas).
+   Nunca coloque Access Token do Mercado Pago ou `service_role` ali. Em `SITE_URL` (secret das funções) use o endereço do Pages.
+5. Alternativa sem build: `npm run build:single` gera um único `dist-single/index.html` (rotas por `#`) que funciona em qualquer hospedagem.
+
+O build copia `index.html` para `404.html`, então abrir `/checkout` direto ou atualizar a página funciona.

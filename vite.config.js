@@ -22,7 +22,8 @@ export default defineConfig(({ mode }) => {
   const values = { VITE_SUPABASE_URL: remote ? url : '', VITE_SUPABASE_ANON_KEY: remote ? key : '', VITE_MP_PUBLIC_KEY: (env.VITE_MP_PUBLIC_KEY ?? '').trim() }
   const fixed = Object.fromEntries(Object.entries(values).map(([name, value]) => [`import.meta.env.${name}`, JSON.stringify(value)]))
   return {
-    base: mode === 'single' ? './' : '/',
+    // BASE_PATH=/nome-do-repo/ quando publicar num repositório de projeto do GitHub Pages (em denkkix.github.io fica '/').
+    base: mode === 'single' ? './' : process.env.BASE_PATH || '/',
     plugins: [react(), tailwindcss(), ...(mode === 'single' ? [viteSingleFile()] : [])],
     define: fixed,
     build: { outDir: mode === 'single' ? 'dist-single' : 'dist' },

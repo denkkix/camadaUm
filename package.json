@@ -13,7 +13,8 @@
     "check:functions": "node scripts/sync-functions.mjs --check",
     "test:functions": "cd supabase/functions/_shared/tests && deno test --allow-all",
     "test:sql": "node supabase/tests/rls.test.mjs",
-    "seed:sql": "tsx scripts/generate-seed.ts"
+    "seed:sql": "tsx scripts/generate-seed.ts",
+    "postbuild": "node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\""
   },
   "engines": {
     "node": ">=20.19"

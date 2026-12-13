@@ -32,7 +32,7 @@ export default function Catalog({ search, category, onClear, onOpen }) {
     <section id="catalogo" className="container-page scroll-mt-44 pt-10 md:scroll-mt-32">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{category === 'Todos' ? 'Produtos prontos para comprar' : category}</h2>
+          <h2 className="text-2xl font-extrabold sm:text-3xl">{category === 'Todos' ? 'Produtos prontos para imprimir' : category}</h2>
           <p className="mt-1 text-sm text-muted" role="status">
             {visible.length} {visible.length === 1 ? 'produto' : 'produtos'}
             {search && ` para “${search}”`}
